@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SD Card Info (GitHub Safe)</title>
+<style>
+  body {
+    font-family: monospace;
+    background: #0b0b0b;
+    color: #00ff99;
+    text-align: center;
+    padding: 40px;
+  }
+  button {
+    padding: 10px 25px;
+    background: #00ff99;
+    border: none;
+    color: #000;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  button:hover { background: #00e68a; }
+  .info {
+    margin-top: 25px;
+    text-align: left;
+    display: inline-block;
+    background: rgba(0,255,153,0.1);
+    padding: 15px;
+    border-radius: 10px;
+  }
+</style>
+</head>
+<body>
+  <h1>🔍 SD Card Info (GitHub Edition)</h1>
+  <p>Select all files or folders from your SD card:</p>
+  <input type="file" id="fileInput" multiple webkitdirectory hidden>
+  <button onclick="document.getElementById('fileInput').click()">Select Files</button>
+
+  <div id="info" class="info"></div>
+
+<script>
+const info = document.getElementById("info");
+const fileInput = document.getElementById("fileInput");
+
+fileInput.addEventListener("change", (event) => {
+  const files = event.target.files;
+  if (!files.length) return;
+
+  let totalBytes = 0;
+  for (const file of files) totalBytes += file.size;
+
+  const totalMB = totalBytes / (1024 * 1024);
+  const totalGB = totalMB / 1024;
+
+  info.innerHTML = `
+    <h3>📁 SD Card Files Analyzed</h3>
+    <p><b>Files:</b> ${files.length}</p>
+    <p><b>Used Storage:</b> ${totalGB.toFixed(2)} GB (${totalMB.toFixed(2)} MB)</p>
+    <p><b>Format Type:</b> ❓ Unknown (browser can’t detect)</p>
+    <p><i>Tip:</i> To see your SD format type (FAT32, exFAT, NTFS), right-click your SD card → <b>Properties</b> on your computer.</p>
+  `;
+});
+</script>
+</body>
+</html>
